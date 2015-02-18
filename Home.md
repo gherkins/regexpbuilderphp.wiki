@@ -585,3 +585,20 @@ $b = $builder
 
 $a->optional($b);
 ```
+
+
+## RegExp
+
+The RegExp Object itself
+
+### test(string)
+
+Test string against current pattern-
+
+```php
+$regExp = $builder
+    ->find("abc")
+    ->getRegExp();
+
+$regExp->test("abc"); //true
+```
