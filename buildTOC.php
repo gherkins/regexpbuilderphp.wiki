@@ -39,5 +39,6 @@ foreach (file("Home.md") as $line) {
 
 sort($entries);
 $content .= join("\n", $entries);
+$content .= "\n";
 
 file_put_contents("_Sidebar.md", $content);
