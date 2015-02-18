@@ -535,13 +535,13 @@ $builderB
 Once you have finished building your regular expression, getRegExp() should be called to get the actual RegExp object.
 
 ```php
-$builder
+$regExp = $builder
   ->min(1)
   ->of("milk")
   ->multiLine()
   ->getRegExp();
 
-regex.test("milk");
+$regExp->test("milk"); //true
 ```
 
 ### append(RegExpBuilder)
