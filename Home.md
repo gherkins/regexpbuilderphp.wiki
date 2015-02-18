@@ -610,3 +610,15 @@ $regExp = $builder
 
 $regExp->test("abc"); //true
 ```
+
+### exec(string)
+
+Execute preg_match return matches
+
+```php
+$regExp = $builder
+    ->find("abc")
+    ->getRegExp();
+
+$matches = $regExp->exec("abc");
+```
