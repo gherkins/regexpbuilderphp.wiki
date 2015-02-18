@@ -486,7 +486,7 @@ related: [ahead(RegExpBuilder)](wiki/#aheadregexpbuilder)
 Equivalent to the concept of capturing groups in regular expressions.
 
 ```php
-$builder
+$regExp = $builder
   ->min(1)
   ->max(3)
   ->of("p")
@@ -497,7 +497,8 @@ $builder
   ->from(["p", "q", "r"])
   ->getRegExp();
 
-regex.exec("pmilkq")[1] == "milk";
+$matches = $regExp->exec("pmilkq");
+$matches[1] === "milk"; //true
 ```
 
 related: [ofGroup(number)](wiki/#ofgroupnumber)
