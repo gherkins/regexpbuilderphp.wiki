@@ -596,12 +596,12 @@ $a->optional($b);
 A RegExp Object is returned by the getRegExp() method of the builder.
 
 ```php
-$regExp = $builder>getRegExp();
+$regExp = $builder->getRegExp();
 ```
 
 ### test(string)
 
-Test string against current pattern-
+Test string against current pattern
 
 ```php
 $regExp = $builder
