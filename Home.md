@@ -8,6 +8,8 @@ RegExpBuilder integrates regular expressions into the programming language, ther
 $builder = new RegExpBuilder();
 ```
 
+All public methods except [getRegExp()](wiki/#getregexp) are chainable.
+
 ### find(string)
 Alias for then, sounds nicer at the beginning.
 
@@ -609,4 +611,16 @@ $regExp = $builder
     ->getRegExp();
 
 $regExp->test("abc"); //true
+```
+
+### exec(string)
+
+Execute preg_match return matches
+
+```php
+$regExp = $builder
+    ->find("abc")
+    ->getRegExp();
+
+$matches = $regExp->exec("abc");
 ```
