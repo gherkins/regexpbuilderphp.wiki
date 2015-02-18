@@ -3,6 +3,11 @@
 $entries = [];
 
 foreach (file("Home.md") as $line) {
+
+    if (substr($line, 0, 2) === "# " || substr($line, 0, 3) === "## ") {
+        continue;
+    }
+
     if (substr($line, 0, 1) === "#") {
 
         $link = str_replace(["#", "(", ")"], "", $line);
@@ -13,16 +18,7 @@ foreach (file("Home.md") as $line) {
         $title = substr($line, strpos($line, " ") + 1);
         $title = str_replace(["\n", "\r"], "", $title);
 
-        $entries[] = sprintf("[%s](wiki/#%s)", $title, $link);
-
-        if (substr($line, 0, 2) === "# ") {
-            $entries[] = " ";
-            $entries[] = " ";
-        }
-
-        if (substr($line, 0, 3) === "## ") {
-            $entries[] = " ";
-        }
+        $entries[] = sprintf("[%s](wiki/#%s)   ", $title, $link);
 
     }
 }
