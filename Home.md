@@ -227,15 +227,13 @@ related: [startOfLine()](wiki/#startofline)
 ### either(RegExpBuilder)
 Used with or. This method takes a new RegExpBuilder object.
 
-```
-var p1 = r.exactly(1)
-  ->of("milk");
-var p2 = r.exactly(2)
-  ->of("juice");
+```php
+$a = $builder->exactly(1)->of("milk");
+$b = $builder->exactly(2)->of("juice");
 
 $builder
-  ->either(p1)
-  ->or(p2);
+  ->either($a)
+  ->or($b);
 ```
 
 related: [or(RegExpBuilder)](wiki/#orregexpbuilder)
@@ -244,14 +242,12 @@ related: [or(RegExpBuilder)](wiki/#orregexpbuilder)
 Used after either. Multiple or methods can be chained together. This method takes a new RegExpBuilder object.
 
 ```
-var p1 = r.exactly(1)
-  ->of("milk");
-var p2 = r.exactly(2)
-  ->of("juice");
+$a = $builder->exactly(1)->of("milk");
+$b = $builder->exactly(2)->of("juice");
 
 $builder
-  ->either(p1)
-  ->or(p2);
+  ->either($a)
+  ->or($b);
 ```
 
 related: [either(RegExpBuilder)](wiki/#eitherregexpbuilder)
