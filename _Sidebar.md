@@ -1,4 +1,5 @@
-# RegExpBuilder Docs
+**RegExpBuilder**
+
 [ahead(RegExpBuilder)](wiki/#aheadregexpbuilder)   
 [anything()](wiki/#anything)   
 [anythingBut(string)](wiki/#anythingbutstring)   

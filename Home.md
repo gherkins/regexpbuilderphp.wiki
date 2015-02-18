@@ -1,7 +1,8 @@
-# RegExpBuilder Docs
+# Docs
 
-## What is it?
 RegExpBuilder integrates regular expressions into the programming language, thereby making them easy to read and maintain. Regular Expressions are created by using chained methods and variables such as arrays or strings.
+
+## RegExpBuilder
 
 ### find(string)
 Alias for then, sounds nicer at the beginning.

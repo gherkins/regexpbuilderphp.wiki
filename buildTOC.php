@@ -5,7 +5,7 @@ $content = "";
 
 foreach (file("Home.md") as $line) {
 
-    if (substr($line, 0, 3) === "## ") {
+    if (substr($line, 0, 2) === "# ") {
         continue;
     }
 
@@ -19,9 +19,9 @@ foreach (file("Home.md") as $line) {
         $title = substr($line, strpos($line, " ") + 1);
         $title = str_replace(["\n", "\r"], "", $title);
 
-        if (substr($line, 0, 2) === "# ") {
+        if (substr($line, 0, 3) === "## ") {
 
-            $content .= $line;
+            $content .= sprintf("**%s**\n\n", $title);
 
             sort($entries);
             $content .= join("\n", $entries);
