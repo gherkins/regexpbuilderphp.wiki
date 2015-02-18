@@ -4,6 +4,10 @@ RegExpBuilder integrates regular expressions into the programming language, ther
 
 ## RegExpBuilder
 
+```php
+$builder = new RegExpBuilder();
+```
+
 ### find(string)
 Alias for then, sounds nicer at the beginning.
 
