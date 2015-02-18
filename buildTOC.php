@@ -20,9 +20,13 @@ foreach (file("Home.md") as $line) {
         $title = str_replace(["\n", "\r"], "", $title);
 
         if (substr($line, 0, 3) === "## ") {
-            sort($entries);
-            $content .= join("\n", $entries) . "\n";
-            $entries = [];
+
+            if (count($entries) > 0) {
+                sort($entries);
+                $content .= join("\n", $entries) . "\n\n";
+                $entries = [];
+            }
+
             $content .= sprintf("**%s**\n\n", $title);
             continue;
         }
