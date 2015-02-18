@@ -8,6 +8,8 @@ RegExpBuilder integrates regular expressions into the programming language, ther
 $builder = new RegExpBuilder();
 ```
 
+All public methods except [getRegExp()](wiki/#getregexp) are chainable.
+
 ### find(string)
 Alias for then, sounds nicer at the beginning.
 
