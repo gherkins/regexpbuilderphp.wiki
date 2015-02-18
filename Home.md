@@ -424,16 +424,17 @@ related: [from(array)](wiki/#fromarray)
 ### like(RegExpBuilder)
 Used to nest patterns. This method takes a new RegExpBuilder object.
 
-```
-var pattern = r
+```php
+$pattern = $builder->
   ->min(1)
   ->of("milk")
   ->min(2)
   ->of("juice");
 
 $builder
-  ->exactly(2)
-  ->like(pattern);
+    ->getNew()
+    ->exactly(2)
+    ->like($pattern);
 ```
 
 ### reluctantly()
@@ -451,13 +452,15 @@ $builder
 Equivalent to the concept of lookaheads in regular expressions. This method takes a new RegExpBuilder object.
 
 ```php
-var pattern = r.exactly(1)
-  ->of("juice");
+$pattern = $builder
+    ->exactly(1)
+    ->of("juice");
 
 $builder
-  ->exactly(1)
-  ->of("fruit")
-  ->ahead(pattern);
+    ->getNew()
+    ->exactly(1)
+    ->of("fruit")
+    ->ahead($pattern);
 ```
 
 related: [notAhead(RegExpBuilder)](wiki/#notaheadregexpbuilder)
@@ -465,14 +468,16 @@ related: [notAhead(RegExpBuilder)](wiki/#notaheadregexpbuilder)
 ### notAhead(RegExpBuilder)
 Equivalent to the concept of lookaheads in regular expressions. This method takes a new RegExpBuilder object.
 
-```
-var pattern = r.exactly(1)
-  ->of("pqr");
+```php
+$pattern = $builder
+    ->exactly(1)
+    ->of("pqr");
 
 $builder
-  ->exactly(1)
-  ->of("milk")
-  ->notAhead(pattern);
+    ->getNew()
+    ->exactly(1)
+    ->of("milk")
+    ->notAhead(pattern);
 ```
 
 related: [ahead(RegExpBuilder)](wiki/#aheadregexpbuilder)
