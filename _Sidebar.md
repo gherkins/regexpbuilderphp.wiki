@@ -54,4 +54,5 @@
 
 **RegExp**
 
+[exec(string)](wiki/#execstring)   
 [test(string)](wiki/#teststring)   
