@@ -1,10 +1,11 @@
 <?php
 
 $entries = [];
+$content = "";
 
 foreach (file("Home.md") as $line) {
 
-    if (substr($line, 0, 2) === "# " || substr($line, 0, 3) === "## ") {
+    if (substr($line, 0, 3) === "## ") {
         continue;
     }
 
@@ -18,9 +19,23 @@ foreach (file("Home.md") as $line) {
         $title = substr($line, strpos($line, " ") + 1);
         $title = str_replace(["\n", "\r"], "", $title);
 
+        if (substr($line, 0, 2) === "# ") {
+
+            $content .= $line;
+
+            sort($entries);
+            $content .= join("\n", $entries);
+            $entries = [];
+            continue;
+        }
+
         $entries[] = sprintf("[%s](wiki/#%s)   ", $title, $link);
+
 
     }
 }
 
-file_put_contents("_Sidebar.md", join("\n", $entries));
+sort($entries);
+$content .= join("\n", $entries);
+
+file_put_contents("_Sidebar.md", $content);
