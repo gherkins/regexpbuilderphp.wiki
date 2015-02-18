@@ -241,7 +241,7 @@ related: [or(RegExpBuilder)](wiki/#orregexpbuilder)
 ### or(RegExpBuilder)
 Used after either. Multiple or methods can be chained together. This method takes a new RegExpBuilder object.
 
-```
+```php
 $a = $builder->exactly(1)->of("milk");
 $b = $builder->exactly(2)->of("juice");
 
@@ -277,10 +277,10 @@ related: [either(string)](wiki/#eitherstring)
 ### neither(RegExpBuilder)
 Used with nor. This method takes a new RegExpBuilder object.
 
-```
-var p1 = r.exactly(1)
+```php
+$a = $builder->exactly(1)
   ->of("milk");
-var p2 = r.exactly(2)
+$b = $builder->exactly(2)
   ->of("juice");
 
 $builder
@@ -293,10 +293,10 @@ related: [nor(RegExpBuilder)](wiki/#norregexpbuilder)
 ### nor(RegExpBuilder)
 Used after neither. Multiple nor methods can be chained together. This method takes a new RegExpBuilder object.
 
-```
-var p1 = r.exactly(1)
+```php
+$a = $builder->exactly(1)
   ->of("milk");
-var p2 = r.exactly(2)
+$b = $builder->exactly(2)
   ->of("juice");
 
 $builder
@@ -341,7 +341,6 @@ related: [min(number)](wiki/#minnumber), [max(number)](wiki/#maxnumber)
 
 ### min(number)
 Used to specify the minimum number of times a pattern will repeat. This method can optionally occur before max()
-  ->
 
 ```php
 $builder
@@ -353,7 +352,6 @@ related: [max(number)](wiki/#maxnumber)
 
 ### max(number)
 Used to specify the maximum number of times a pattern will repeat. This method can optionally occur after min()
-  ->
 
 ```php
 $builder
@@ -514,15 +512,15 @@ $builder
 ### multiLine()
 Used before calling getRegExp() to set multiline on the regular expression. Normally when start() or end() are called, they refer to the start or end of the input. When multiLine() is called, they refer to the start or end of a line instead.
 
-```
-var pattern = r
+```php
+$builderA
   ->startOfLine()
   ->min(1)
   ->of("milk");
 
-$builder
+$builderB
   ->min(1)
-  ->like(pattern)
+  ->like($builderA)
   ->multiLine()
   ->getRegExp();
 ```
@@ -543,23 +541,28 @@ regex.test("milk");
 ### append(RegExpBuilder)
 Used to append patterns to the end of an existing pattern.
 
-```
-var p1 = r.min(1)
-  ->of("fruit");
-var p2 = r.min(2)
-  ->of("juice");
+```php
+$a = $builder
+    ->min(1)
+    ->of("fruit");
+    
+$b = $builder
+    ->min(2)
+    ->of("juice");
 
-var regex = p1.append(p2);
+$a->append($b);
 ```
 
 ### optional(RegExpBuilder)
 The regular expression in the example below suggests that p1 must occur once, and then p2 might occur once.
 
-```
-var p1 = r.min(1)
-  ->of("milk");
-var p2 = r.min(2)
-  ->of("juice");
+```php
+$a = $builder
+    ->min(1)
+    ->of("milk");
+$b = $builder
+    ->min(2)
+    ->of("juice");
 
-var regex = p1.optional(p2);
+$a->optional($b);
 ```
