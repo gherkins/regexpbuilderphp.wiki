@@ -593,7 +593,11 @@ $a->optional($b);
 
 ## RegExp
 
-The RegExp Object itself
+A RegExp Object is returned by the getRegExp() method of the builder.
+
+```php
+$regExp = $builder>getRegExp();
+```
 
 ### test(string)
 
