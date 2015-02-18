@@ -3,7 +3,18 @@
 ## What is it?
 RegExpBuilder integrates regular expressions into the programming language, thereby making them easy to read and maintain. Regular Expressions are created by using chained methods and variables such as arrays or strings.
 
+### find(string)
+Alias for then, sounds nicer at the beginning.
 
+```php
+$builder
+    ->find("Hey, ")
+    ->then("where do you go to get ")
+    ->either("juice")
+    ->or("milk");
+```
+
+related: [then()](wiki/#then)
 
 ### then(string)
 Matches a single occurance of the string.
