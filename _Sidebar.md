@@ -1,3 +1,4 @@
+
 **RegExpBuilder**
 
 [ahead(RegExpBuilder)](wiki/#aheadregexpbuilder)   
@@ -51,3 +52,6 @@
 [upperCaseLetter()](wiki/#uppercaseletter)   
 [upperCaseLetters()](wiki/#uppercaseletters)   
 [whitespace()](wiki/#whitespace)   
+**RegExp**
+
+[test(string)](wiki/#teststring)   
