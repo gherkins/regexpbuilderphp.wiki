@@ -142,7 +142,8 @@ $builder
 Specifies that there is a single letter.
 
 ```php
-$builderletter();
+$builder
+    ->letter();
 ```
 
 ### letters()
