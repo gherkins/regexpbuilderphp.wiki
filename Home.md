@@ -19,8 +19,8 @@ Alias for then, sounds nicer at the beginning.
 $builder
     ->find("Hey, ")
     ->then("where do you go to get ")
-    ->either("juice")
-    ->or("milk");
+    ->eitherFind("juice")
+    ->orFind("milk");
 ```
 
 related: [then()](wiki/#then)
@@ -32,8 +32,8 @@ Matches a single occurance of the string.
 $builder
     ->startOfLine()
     ->then("Where do you go to get ")
-    ->either("juice")
-    ->or("milk");
+    ->eitherFind("juice")
+    ->orFind("milk");
 ```
 
 ### some(array)
@@ -245,7 +245,7 @@ $builder
 
 related: [startOfLine()](wiki/#startofline)
 
-### either(RegExpBuilder)
+### eitherFind(RegExpBuilder)
 Used with or. This method takes a new RegExpBuilder object.
 
 ```php
@@ -253,13 +253,13 @@ $a = $builder->exactly(1)->of("milk");
 $b = $builder->exactly(2)->of("juice");
 
 $builder
-  ->either($a)
-  ->or($b);
+  ->eitherFind($a)
+  ->orFind($b);
 ```
 
-related: [or(RegExpBuilder)](wiki/#orregexpbuilder)
+related: [orFind(RegExpBuilder)](wiki/#orregexpbuilder)
 
-### or(RegExpBuilder)
+### orFind(RegExpBuilder)
 Used after either. Multiple or methods can be chained together. This method takes a new RegExpBuilder object.
 
 ```php
@@ -267,33 +267,33 @@ $a = $builder->exactly(1)->of("milk");
 $b = $builder->exactly(2)->of("juice");
 
 $builder
-  ->either($a)
-  ->or($b);
+  ->eitherFind($a)
+  ->orFind($b);
 ```
 
-related: [either(RegExpBuilder)](wiki/#eitherregexpbuilder)
+related: [eitherFind(RegExpBuilder)](wiki/#eitherregexpbuilder)
 
-### either(string)
+### eitherFind(string)
 Used with or. This method takes a string.
 
 ```php
 $builder
-  ->either("milk")
-  ->or("juice");
+  ->eitherFind("milk")
+  ->orFind("juice");
 ```
 
-related: [or(string)](wiki/#orstring)
+related: [orFind(string)](wiki/#orstring)
 
-### or(string)
+### orFind(string)
 Used after either. Multiple or methods can be chained together. This method takes a string.
 
 ```php
 $builder
-  ->either("milk")
-  ->or("juice");
+  ->eitherFind("milk")
+  ->orFind("juice");
 ```
 
-related: [either(string)](wiki/#eitherstring)
+related: [eitherFind(string)](wiki/#eitherstring)
 
 ### neither(RegExpBuilder)
 Used with nor. This method takes a new RegExpBuilder object.
