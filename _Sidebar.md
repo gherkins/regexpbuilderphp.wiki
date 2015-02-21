@@ -55,4 +55,5 @@
 **RegExp**
 
 [exec(string)](wiki/#execstring)   
+[replace(callable)](wiki/#replacecallable)   
 [test(string)](wiki/#teststring)   

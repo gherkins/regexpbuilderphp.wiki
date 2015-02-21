@@ -627,3 +627,19 @@ $regExp = $builder
 
 $matches = $regExp->exec("abc");
 ```
+
+### replace(callable)
+
+Replace matches for current pattern
+
+```php
+$regExp = $builder
+    ->find("abc")
+    ->getRegExp();
+
+$matches = $regExp->replace("abcdef", function($match){
+    return strtoupper($match);
+});
+
+// "ABCdef"
+```
