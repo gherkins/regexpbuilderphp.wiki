@@ -1,6 +1,7 @@
 **RegExpBuilder**
 
 [ahead(RegExpBuilder)](wiki/#aheadregexpbuilder)   
+[anyOf(string)](wiki/#anyofstring)   
 [anything()](wiki/#anything)   
 [anythingBut(string)](wiki/#anythingbutstring)   
 [append(RegExpBuilder)](wiki/#appendregexpbuilder)   

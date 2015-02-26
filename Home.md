@@ -393,6 +393,18 @@ $builder
 
 related: [from(array)](wiki/#fromarray), [notFrom(array)](wiki/#notfromarray), [like(RegExpBuilder)](wiki/#likeregexpbuilder)
 
+### anyOf(string)
+Match one of multiple strings.
+
+```php
+$builder
+    ->startOfInput()
+    ->min(2)->max(5)->letters
+    ->anyOf(array(".jpg", ".gif", ".png"));
+```
+
+related: [from(array)](wiki/#fromarray), [notFrom(array)](wiki/#notfromarray))
+
 ### ofAny()
 Used to match any character.
 
