@@ -55,5 +55,6 @@
 **RegExp**
 
 [exec(string)](wiki/#execstring)   
+[findIn(string)](wiki/#findinstring)   
+[matches(string)](wiki/#matchesstring)   
 [replace(callable)](wiki/#replacecallable)   
-[test(string)](wiki/#teststring)   

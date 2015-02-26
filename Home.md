@@ -604,7 +604,7 @@ A RegExp Object is returned by the getRegExp() method of the builder.
 $regExp = $builder->getRegExp();
 ```
 
-### test(string)
+### matches(string)
 
 Test string against current pattern
 
@@ -613,10 +613,10 @@ $regExp = $builder
     ->find("abc")
     ->getRegExp();
 
-$regExp->test("abc"); //true
+$regExp->matches("abc"); //true
 ```
 
-### exec(string)
+### findIn(string)
 
 Execute preg_match return matches
 
@@ -625,8 +625,13 @@ $regExp = $builder
     ->find("abc")
     ->getRegExp();
 
-$matches = $regExp->exec("abc");
+$matches = $regExp->findIn("abc");
 ```
+
+### exec(string)
+
+alias for findIn()
+
 
 ### replace(callable)
 
