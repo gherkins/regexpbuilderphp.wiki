@@ -574,7 +574,7 @@ $regExp = $builder
   ->multiLine()
   ->getRegExp();
 
-$regExp->test("milk"); //true
+$regExp->matches("milk"); //true
 ```
 
 ### append(RegExpBuilder)
